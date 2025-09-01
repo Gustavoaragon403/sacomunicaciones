@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro de Reparaciones</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Formulario de Reparaciones</h2>
+        <form id="reparacionForm">
+            <div class="form-group">
+                <label for="nombre">Nombre Cliente:</label>
+                <input type="text" id="nombre" name="nombre" required>
+            </div>
+
+            <div class="form-group">
+                <label for="contacto">Contacto:</label>
+                <input type="text" id="contacto" name="contacto" required>
+            </div>
+
+            <div class="form-group">
+                <label for="equipo">Equipo:</label>
+                <input type="text" id="equipo" name="equipo" required>
+            </div>
+
+            <div class="form-group">
+                <label for="imei">IMEI:</label>
+                <input type="text" id="imei" name="imei">
+            </div>
+
+            <div class="form-group">
+                <label for="falla">Falla:</label>
+                <input type="text" id="falla" name="falla" required>
+            </div>
+
+            <div class="form-group">
+                <label for="presupuesto">Presupuesto:</label>
+                <input type="number" id="presupuesto" name="presupuesto">
+            </div>
+
+            <div class="form-group">
+                <label for="estado">Estado:</label>
+                <select id="estado" name="estado">
+                    <option value="Ingresado">Ingresado</option>
+                    <option value="En reparación">En reparación</option>
+                    <option value="Finalizado">Finalizado</option>
+                </select>
+            </div>
+
+            <button type="submit">Guardar</button>
+        </form>
+
+        <p id="respuesta"></p>
+    </div>
+
+    <script>
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbwIGPVvGmC76zXfiqiMuEN1cjae23NWza9elBxS_noJAgrB3ylRo4Fl8OiidLe7M6Yj/exec';
+
+        document.getElementById("reparacionForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData.entries());
+
+            fetch(scriptURL, {
+                method: "POST",
+                body: JSON.stringify(data),
+                headers: { "Content-Type": "application/json" }
+            })
+            .then(res => res.json())
+            .then(response => {
+                document.getElementById("respuesta").innerText = "✅ Datos guardados correctamente";
+                this.reset();
+            })
+            .catch(error => {
+                document.getElementById("respuesta").innerText = "❌ Error al guardar: " + error;
+            });
+        });
+    </script>
+</body>
+</html>
